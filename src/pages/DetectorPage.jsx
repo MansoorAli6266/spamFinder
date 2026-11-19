@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
-import { ScanSearch, ShieldQuestion } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Inbox, ScanSearch, ShieldQuestion } from 'lucide-react';
+import { Button } from '../components/common/Button';
 import { Card } from '../components/common/Card';
 import { EmptyState } from '../components/common/EmptyState';
 import { ErrorState } from '../components/common/ErrorState';
@@ -73,6 +75,11 @@ export const DetectorPage = () => {
         icon={ScanSearch}
         title="Check a message"
         description="Paste an English SMS or email text. The model labels it Spam or Not Spam and shows how confident it is."
+        actions={
+          <Button as={Link} to="/inbox" variant="secondary" leftIcon={Inbox}>
+            Scan demo inbox
+          </Button>
+        }
       />
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <Card className="lg:sticky lg:top-24">

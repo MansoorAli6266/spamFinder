@@ -101,6 +101,12 @@ Notes for the backend:
   and recall. Confusion matrices assume 131 spam / 903 ham in the 1,034 test messages: the SVM matrix matches
   exactly, while NB and LR match to within ±0.1 percentage points because the reported numbers are rounded.
 - **See the error state:** put the text `simulate-error` in a message and the mock returns a 503.
+- **Demo inbox (`/inbox`):** a _simulated_ sign-in (email only, no password, nothing leaves the browser)
+  unlocks 100 built-in dummy emails (`src/api/mock/mockInbox.js`, example domains only). "Analyze" sends
+  them through the normal `/predict/batch` API in chunks of 20, so with `VITE_USE_MOCK=false` the real
+  model classifies them. The data includes two deliberately tricky emails (a polite scam with no spam
+  words, and a genuine "FREE pizza" notice), so the scan shows realistic mistakes (~96% agreement)
+  instead of claiming 100%. No real Gmail or other account is ever accessed.
 
 ## Features
 
@@ -109,6 +115,7 @@ Notes for the backend:
 | `/`        | Home              | Hero, how-it-works pipeline, key stats, scope                                                                                                                |
 | `/detect`  | Detector          | Formik + Yup form, live character counter, non-English warning, model selector, samples, Ctrl/⌘+Enter, gauge, probability bar, highlighted tokens, copy/save |
 | `/batch`   | Batch check       | Up to 50 lines, summary + donut, sortable and filterable table, CSV export                                                                                   |
+| `/inbox`   | Inbox scan (demo) | Simulated sign-in, 100 dummy emails, one-click analyze with progress bar, spam/not-spam tabs, per-email explanation, agreement score, CSV export             |
 | `/history` | History           | localStorage (max 200, respects the setting), debounced search, filters, pagination, detail modal, delete, clear all, CSV export                             |
 | `/models`  | Model performance | Comparison table with best values highlighted, grouped bar chart, confusion matrix tabs, metric explainer                                                    |
 | `/dataset` | Dataset insights  | Stat cards, class distribution, 80/20 split, top words per class, cleaning steps                                                                             |

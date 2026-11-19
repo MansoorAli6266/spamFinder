@@ -40,6 +40,13 @@ export const LIMITS = Object.freeze({
   HISTORY_PAGE_SIZE: 10,
   PREVIEW_CHARS: 80,
   NON_ENGLISH_RATIO: 0.3,
+  INBOX_SIZE: 100,
+  INBOX_CHUNK_SIZE: 20, // emails per /predict/batch request during an inbox scan
+});
+
+export const DEMO_INBOX = Object.freeze({
+  DEFAULT_EMAIL: 'demo.student@example.com',
+  SIGN_IN_DELAY_MS: 900,
 });
 
 export const TIMINGS = Object.freeze({
@@ -55,6 +62,7 @@ export const STORAGE_KEYS = Object.freeze({
   THEME: 'sed.theme',
   SETTINGS: 'sed.settings',
   HISTORY: 'sed.history',
+  DEMO_INBOX_SESSION: 'sed.demoInbox',
 });
 
 // Hex values are used by charts (Recharts needs raw colours); Tailwind classes live in components.
@@ -102,6 +110,7 @@ export const NAV_LINKS = Object.freeze([
   { to: '/', label: 'Home', end: true },
   { to: '/detect', label: 'Detect' },
   { to: '/batch', label: 'Batch' },
+  { to: '/inbox', label: 'Inbox' },
   { to: '/history', label: 'History' },
   { to: '/models', label: 'Models' },
   { to: '/dataset', label: 'Dataset' },

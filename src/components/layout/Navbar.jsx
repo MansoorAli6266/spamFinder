@@ -33,8 +33,9 @@ export const Navbar = ({ onOpenMenu }) => (
         </ul>
       </nav>
       <div className="ml-auto flex items-center gap-1 sm:gap-2">
-        <ApiStatusIndicator className="hidden sm:inline-flex" />
-        <ApiStatusIndicator className="sm:hidden" showLabel={false} />
+        {/* Full label only where there is room next to the 8 nav links. */}
+        <ApiStatusIndicator className="hidden sm:inline-flex lg:hidden xl:inline-flex" />
+        <ApiStatusIndicator className="sm:hidden lg:inline-flex xl:hidden" showLabel={false} />
         <div className="hidden lg:block">
           <SettingsPopover />
         </div>

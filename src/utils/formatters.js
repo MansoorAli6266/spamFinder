@@ -49,5 +49,34 @@ export const formatResultSummary = (result, message) =>
     .filter(Boolean)
     .join('\n');
 
+/** Inbox-style date: time if today, otherwise "19 Nov". */
+export const formatShortDate = (value) => {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '—';
+  const sameDay = date.toDateString() === new Date().toDateString();
+  return sameDay
+    ? date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+    : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+};
+
+/** "Ali Hamza" → "AH" */
+export const getInitials = (name = '') =>
+  name
+    .split(/[\s._-]+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
+/** "demo.student@example.com" → "Demo Student" */
+export const nameFromEmail = (email = '') =>
+  email
+    .split('@')[0]
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((p) => p[0].toUpperCase() + p.slice(1))
+    .join(' ') || email;
+
 export const pluralize = (count, singular, plural = `${singular}s`) =>
   `${formatNumber(count)} ${count === 1 ? singular : plural}`;

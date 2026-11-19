@@ -34,7 +34,10 @@ const renderAt = (path) => {
   });
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={[path]}>
+      <MemoryRouter
+        initialEntries={[path]}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <ThemeProvider>
           <SettingsProvider>
             <App />
@@ -86,4 +89,22 @@ describe('App smoke test (mock API)', () => {
       expect(JSON.parse(window.localStorage.getItem(STORAGE_KEYS.HISTORY))).toHaveLength(1),
     );
   });
+
+  it('signs in to the demo inbox and scans all 100 emails', async () => {
+    const user = userEvent.setup();
+    renderAt('/inbox');
+    expect(await heading(/inbox scan/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /sign in to demo inbox/i }));
+    const analyze = await screen.findByRole(
+      'button',
+      { name: /analyze all 100 emails/i },
+      { timeout: 4000 },
+    );
+    await user.click(analyze);
+    expect(
+      await screen.findByText(/agrees with demo labels/i, {}, { timeout: 15000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /^spam \(\d+\)$/i })).toBeInTheDocument();
+    expect(screen.getByText('96%')).toBeInTheDocument();
+  }, 20000);
 });

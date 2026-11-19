@@ -15,6 +15,13 @@ export const VALIDATION_MESSAGES = Object.freeze({
   batchLineTooLong: `Each line must be at most ${formatNumber(LIMITS.MESSAGE_MAX)} characters.`,
 });
 
+export const demoSignInSchema = Yup.object({
+  email: Yup.string()
+    .trim()
+    .required('Please enter an email address.')
+    .email('Please enter a valid email address.'),
+});
+
 export const messageSchema = Yup.object({
   message: Yup.string()
     .trim()
